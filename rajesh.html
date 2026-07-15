@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rajesh Mood | Portfolio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{
+    --cream:#F4F0E6;
+    --black:#181818;
+    --orange:#FF6333;
+    --lime:#C8F560;
+    --blue:#77C8FF;
+    --pink:#FF9EB5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--cream);
+    color:var(--black);
+    font-family:"DM Sans",sans-serif;
+}
+
+a{
+    color:inherit;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header{
+    width:90%;
+    max-width:1200px;
+    height:80px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:2px solid var(--black);
+}
+
+.logo{
+    font-family:"Space Grotesk";
+    font-size:23px;
+    font-weight:700;
+}
+
+.logo span{
+    color:var(--orange);
+}
+
+nav a{
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--orange);
+}
+
+.contact-btn{
+    background:var(--lime);
+    border:2px solid var(--black);
+    padding:10px 18px;
+    border-radius:30px;
+    box-shadow:3px 3px var(--black);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    min-height:85vh;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:60px;
+    align-items:center;
+}
+
+.small-title{
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    font-family:"Space Grotesk";
+    font-size:clamp(60px,9vw,125px);
+    line-height:.85;
+    letter-spacing:-7px;
+    margin:25px 0;
+}
+
+.hero h1 span{
+    color:var(--orange);
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.6;
+    max-width:650px;
+}
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 25px;
+    border:2px solid var(--black);
+    text-decoration:none;
+    font-weight:700;
+    color:var(--black);
+    background:white;
+    box-shadow:5px 5px var(--black);
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translate(-3px,-3px);
+    box-shadow:8px 8px var(--black);
+}
+
+.btn-dark{
+    background:var(--black);
+    color:white;
+}
+
+/* =========================
+   HERO CODE ART
+========================= */
+
+.hero-art{
+    background:var(--blue);
+    aspect-ratio:1;
+    border:2px solid var(--black);
+    border-radius:50% 50% 10% 50%;
+    box-shadow:12px 12px var(--black);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(3deg);
+}
+
+.code-box{
+    width:78%;
+    background:var(--black);
+    color:white;
+    padding:30px;
+    font-family:monospace;
+    line-height:2;
+    border-radius:10px;
+    transform:rotate(-3deg);
+}
+
+.code-box span{
+    color:var(--lime);
+}
+
+/* =========================
+   TICKER
+========================= */
+
+.ticker{
+    background:var(--lime);
+    border-top:2px solid var(--black);
+    border-bottom:2px solid var(--black);
+    padding:18px;
+    font-family:"Space Grotesk";
+    font-size:20px;
+    font-weight:700;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+/* =========================
+   COMMON SECTIONS
+========================= */
+
+section.content{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:100px 0;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    border-bottom:2px solid var(--black);
+    padding-bottom:15px;
+    margin-bottom:50px;
+}
+
+.section-header h2{
+    font-family:"Space Grotesk";
+    font-size:clamp(45px,6vw,80px);
+    letter-spacing:-4px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.box{
+    border:2px solid var(--black);
+    padding:35px;
+    box-shadow:8px 8px var(--black);
+}
+
+.orange{
+    background:var(--orange);
+}
+
+.blue{
+    background:var(--blue);
+}
+
+.box h3{
+    font-family:"Space Grotesk";
+    font-size:30px;
+    margin-bottom:15px;
+}
+
+.box p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.skill{
+    min-height:150px;
+    border:2px solid var(--black);
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translate(-5px,-5px);
+    box-shadow:8px 8px var(--black);
+}
+
+.skill:nth-child(4n+1){
+    background:var(--lime);
+}
+
+.skill:nth-child(4n+2){
+    background:var(--blue);
+}
+
+.skill:nth-child(4n+3){
+    background:var(--pink);
+}
+
+.skill:nth-child(4n){
+    background:white;
+}
+
+.skill strong{
+    font-family:"Space Grotesk";
+    font-size:24px;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.project{
+    display:grid;
+    grid-template-columns:100px 1fr 50px;
+    align-items:center;
+    border:2px solid var(--black);
+    padding:30px;
+    background:white;
+    transition:.3s;
+}
+
+.project:hover{
+    background:var(--lime);
+    transform:translateX(10px);
+}
+
+.number{
+    font-family:"Space Grotesk";
+    font-size:45px;
+    font-weight:700;
+    color:var(--orange);
+}
+
+.project h3{
+    font-family:"Space Grotesk";
+    font-size:30px;
+}
+
+.project p{
+    margin-top:8px;
+}
+
+.arrow{
+    font-size:35px;
+}
+
+/* =========================
+   CERTIFICATES
+========================= */
+
+.certificates{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.certificate{
+    border:2px solid var(--black);
+    padding:25px;
+    background:white;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    transition:.3s;
+}
+
+.certificate:hover{
+    background:var(--pink);
+    transform:translateY(-5px);
+}
+
+.badge{
+    min-width:60px;
+    height:60px;
+    background:var(--orange);
+    border:2px solid var(--black);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+}
+
+.certificate h3{
+    font-family:"Space Grotesk";
+}
+
+/* =========================
+   EDUCATION & EXPERIENCE
+========================= */
+
+.timeline{
+    border-left:4px solid var(--black);
+    padding-left:40px;
+    margin-left:15px;
+}
+
+.event{
+    margin-bottom:40px;
+    position:relative;
+}
+
+.event::before{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:var(--lime);
+    border:3px solid var(--black);
+    border-radius:50%;
+    left:-54px;
+    top:2px;
+}
+
+.event h3{
+    font-family:"Space Grotesk";
+    font-size:25px;
+}
+
+.event p{
+    margin-top:8px;
+    line-height:1.6;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    background:var(--black);
+    color:var(--cream);
+    padding:100px 5%;
+}
+
+.contact-inner{
+    max-width:1200px;
+    margin:auto;
+}
+
+.contact h2{
+    font-family:"Space Grotesk";
+    font-size:clamp(65px,10vw,140px);
+    line-height:.85;
+    letter-spacing:-7px;
+}
+
+.contact h2 span{
+    color:var(--lime);
+}
+
+.contact-layout{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:60px;
+    margin-top:60px;
+    align-items:start;
+}
+
+.contact-info h3{
+    font-family:"Space Grotesk";
+    font-size:30px;
+    color:var(--lime);
+    margin-bottom:15px;
+}
+
+.contact-info p{
+    color:#ccc;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.social-links{
+    margin-top:30px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.social-links a{
+    color:white;
+    text-decoration:none;
+    border:2px solid white;
+    padding:12px 20px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.social-links a:hover{
+    background:var(--lime);
+    color:var(--black);
+    border-color:var(--lime);
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.contact-form{
+    background:var(--cream);
+    color:var(--black);
+    padding:35px;
+    border:2px solid white;
+    box-shadow:10px 10px var(--lime);
+}
+
+.contact-form h3{
+    font-family:"Space Grotesk";
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:15px;
+    font-family:"DM Sans";
+    font-size:16px;
+    background:white;
+    border:2px solid var(--black);
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:var(--orange);
+}
+
+.form-group textarea{
+    height:140px;
+    resize:vertical;
+}
+
+.send-btn{
+    width:100%;
+    padding:16px;
+    background:var(--orange);
+    color:var(--black);
+    border:2px solid var(--black);
+    font-family:"Space Grotesk";
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:5px 5px var(--black);
+    transition:.25s;
+}
+
+.send-btn:hover{
+    background:var(--lime);
+    transform:translate(-2px,-2px);
+    box-shadow:7px 7px var(--black);
+}
+
+.send-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+#form-status{
+    margin-top:20px;
+    font-weight:700;
+    min-height:24px;
+}
+
+.success{
+    color:#15803d;
+}
+
+.error{
+    color:#dc2626;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:var(--black);
+    color:#aaa;
+    text-align:center;
+    padding:25px;
+    border-top:1px solid #444;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:850px){
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        padding:60px 0;
+    }
+
+    .hero h1{
+        letter-spacing:-4px;
+    }
+
+    .hero-art{
+        max-width:420px;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skills{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .certificates{
+        grid-template-columns:1fr;
+    }
+
+    .contact-layout{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .skills{
+        grid-template-columns:1fr;
+    }
+
+    .project{
+        grid-template-columns:60px 1fr;
+    }
+
+    .arrow{
+        display:none;
+    }
+
+    .contact h2{
+        letter-spacing:-4px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header>
+
+<div class="logo">
+RAJESH<span>●</span>MOOD
+</div>
+
+<nav>
+
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Work</a>
+<a href="#certificates">Certificates</a>
+<a href="#contact" class="contact-btn">Let's Talk</a>
+
+</nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+<div>
+
+<div class="small-title">
+ASPIRING FULL-STACK SOFTWARE ENGINEER ✦ HYDERABAD
+</div>
+
+<h1>
+I BUILD<br>
+<span>DIGITAL</span><br>
+THINGS.
+</h1>
+
+<p>
+I'm Rajesh Mood, an Electronics & Communication Engineering student
+passionate about building modern, responsive and user-friendly web
+applications. I enjoy transforming ideas into practical digital experiences.
+</p>
+
+<div class="buttons">
+
+<a href="#projects" class="btn btn-dark">
+Explore My Work ↘
+</a>
+
+<a href="https://github.com/moodrajesh10-U"
+class="btn"
+target="_blank">
+GitHub ↗
+</a>
+
+</div>
+
+</div>
+
+
+<div class="hero-art">
+
+<div class="code-box">
+
+&lt;<span>developer</span>&gt;<br>
+
+&nbsp;&nbsp;name = "Rajesh";<br>
+
+&nbsp;&nbsp;focus = "Build + Learn";<br>
+
+&nbsp;&nbsp;status = "Open to Work";<br>
+
+&lt;/<span>developer</span>&gt;
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TICKER
+========================= -->
+
+<div class="ticker">
+
+HTML ✦ CSS ✦ JAVASCRIPT ✦ PYTHON ✦ JAVA ✦ SQL ✦
+GIT & GITHUB ✦ AI PROMPTING ✦ WEB DEVELOPMENT ✦
+
+</div>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about" class="content">
+
+<div class="section-header">
+
+<h2>ABOUT.</h2>
+
+<span>01 / WHO I AM</span>
+
+</div>
+
+
+<div class="about-grid">
+
+<div class="box orange">
+
+<h3>Engineer in Progress.</h3>
+
+<p>
+
+I'm Rajesh Mood, an Electronics & Communication Engineering student
+with a strong interest in web development and software engineering.
+I enjoy turning ideas into practical and user-friendly digital products.
+
+</p>
+
+</div>
+
+
+<div class="box blue">
+
+<h3>How I Work.</h3>
+
+<p>
+
+I value clean interfaces, responsive design, readable code and
+continuous improvement. Projects and certifications help me transform
+learning into practical, hands-on experience.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills" class="content">
+
+<div class="section-header">
+
+<h2>SKILLS.</h2>
+
+<span>02 / TOOLBOX</span>
+
+</div>
+
+
+<div class="skills">
+
+<div class="skill">
+<span>01</span>
+<strong>HTML5</strong>
+</div>
+
+<div class="skill">
+<span>02</span>
+<strong>CSS3</strong>
+</div>
+
+<div class="skill">
+<span>03</span>
+<strong>JavaScript</strong>
+</div>
+
+<div class="skill">
+<span>04</span>
+<strong>Python</strong>
+</div>
+
+<div class="skill">
+<span>05</span>
+<strong>Java</strong>
+</div>
+
+<div class="skill">
+<span>06</span>
+<strong>SQL</strong>
+</div>
+
+<div class="skill">
+<span>07</span>
+<strong>Git & GitHub</strong>
+</div>
+
+<div class="skill">
+<span>08</span>
+<strong>AI Prompting</strong>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section id="projects" class="content">
+
+<div class="section-header">
+
+<h2>SELECTED WORK.</h2>
+
+<span>03 / PROJECTS</span>
+
+</div>
+
+
+<div class="projects">
+
+<div class="project">
+
+<div class="number">01</div>
+
+<div>
+
+<h3>Weather App</h3>
+
+<p>
+Real-time weather application with API integration and responsive user interface.
+</p>
+
+</div>
+
+<div class="arrow">↗</div>
+
+</div>
+
+
+<div class="project">
+
+<div class="number">02</div>
+
+<div>
+
+<h3>Amazon Clone</h3>
+
+<p>
+Responsive e-commerce interface built using HTML, CSS and JavaScript.
+</p>
+
+</div>
+
+<div class="arrow">↗</div>
+
+</div>
+
+
+<div class="project">
+
+<div class="number">03</div>
+
+<div>
+
+<h3>Movie App</h3>
+
+<p>
+Movie search and discovery application using external API integration.
+</p>
+
+</div>
+
+<div class="arrow">↗</div>
+
+</div>
+
+
+<div class="project">
+
+<div class="number">04</div>
+
+<div>
+
+<h3>SORA Book Store</h3>
+
+<p>
+Modern and responsive online bookstore web experience.
+</p>
+
+</div>
+
+<div class="arrow">↗</div>
+
+</div>
+
+
+<div class="project">
+
+<div class="number">05</div>
+
+<div>
+
+<h3>Spotify Clone</h3>
+
+<p>
+Music streaming-inspired responsive frontend user interface.
+</p>
+
+</div>
+
+<div class="arrow">↗</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CERTIFICATES
+========================= -->
+
+<section id="certificates" class="content">
+
+<div class="section-header">
+
+<h2>CREDENTIALS.</h2>
+
+<span>04 / CERTIFICATES</span>
+
+</div>
+
+
+<div class="certificates">
+
+<div class="certificate">
+
+<div class="badge">✦</div>
+
+<h3>
+Introduction to Programming Using Python
+</h3>
+
+</div>
+
+
+<div class="certificate">
+
+<div class="badge">✦</div>
+
+<h3>
+Claude 101
+</h3>
+
+</div>
+
+
+<div class="certificate">
+
+<div class="badge">✦</div>
+
+<h3>
+Full Stack Development
+</h3>
+
+</div>
+
+
+<div class="certificate">
+
+<div class="badge">✦</div>
+
+<h3>
+Embedded Systems & IoT with ESP32
+</h3>
+
+</div>
+
+
+<div class="certificate">
+
+<div class="badge">✦</div>
+
+<h3>
+ChatGPT for Developers
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     EDUCATION & EXPERIENCE
+========================= -->
+
+<section class="content">
+
+<div class="section-header">
+
+<h2>JOURNEY.</h2>
+
+<span>05 / EDUCATION & EXPERIENCE</span>
+
+</div>
+
+
+<div class="timeline">
+
+<div class="event">
+
+<h3>
+B.Tech — Electronics & Communication Engineering
+</h3>
+
+<p>
+Guru Nanak Institutions Technical Campus (GNITC)
+<br>
+2023 – 2027
+</p>
+
+</div>
+
+
+<div class="event">
+
+<h3>
+Internshala Student Partner
+</h3>
+
+<p>
+Internshala · June 2026 · Hyderabad
+</p>
+
+</div>
+
+
+<div class="event">
+
+<h3>
+Intermediate Education
+</h3>
+
+<p>
+TTWRIES Chemmanpally · 2021 – 2023
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT + EMAILJS FORM
+========================= -->
+
+<section id="contact" class="contact">
+
+<div class="contact-inner">
+
+<p class="small-title">
+HAVE AN OPPORTUNITY OR AN IDEA?
+</p>
+
+<h2>
+
+LET'S<br>
+
+<span>CONNECT.</span>
+
+</h2>
+
+
+<div class="contact-layout">
+
+
+<!-- CONTACT INFORMATION -->
+
+<div class="contact-info">
+
+<h3>Get in Touch</h3>
+
+<p>
+
+Have a project, internship opportunity, collaboration idea,
+or just want to connect?
+
+Send me a message using the form and I'll get back to you.
+
+</p>
+
+
+<div class="social-links">
+
+<a href="mailto:moodrajesh290@gmail.com">
+Email ↗
+</a>
+
+
+<a href="https://www.linkedin.com/in/rajeshmood"
+target="_blank">
+LinkedIn ↗
+</a>
+
+
+<a href="https://github.com/moodrajesh10-U"
+target="_blank">
+GitHub ↗
+</a>
+
+</div>
+
+</div>
+
+
+<!-- CONTACT FORM -->
+
+<form id="contact-form" class="contact-form">
+
+<h3>Send Me a Message</h3>
+
+
+<div class="form-group">
+
+<label for="name">
+Your Name
+</label>
+
+<input
+type="text"
+id="name"
+name="name"
+placeholder="Enter your name"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="email">
+Your Email
+</label>
+
+<input
+type="email"
+id="email"
+name="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="subject">
+Subject
+</label>
+
+<input
+type="text"
+id="subject"
+name="subject"
+placeholder="What is this about?"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="message">
+Message
+</label>
+
+<textarea
+id="message"
+name="message"
+placeholder="Write your message..."
+required></textarea>
+
+</div>
+
+
+<button
+type="submit"
+id="send-button"
+class="send-btn">
+
+Send Message ↗
+
+</button>
+
+
+<p id="form-status"></p>
+
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+© 2026 Rajesh Mood — Designed & Built with Curiosity.
+
+</footer>
+
+
+<!-- =========================
+     EMAILJS JAVASCRIPT
+========================= -->
+
+<script>
+
+/*
+====================================================
+EMAILJS SETUP
+
+1. Create an account at EmailJS.
+2. Connect your Gmail account under Email Services.
+3. Create an email template.
+4. Replace the three values below.
+
+IMPORTANT:
+Use your EmailJS PUBLIC KEY only.
+Never put your Gmail password in this code.
+====================================================
+*/
+
+
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+
+/* Initialize EmailJS */
+
+emailjs.init({
+    publicKey: EMAILJS_PUBLIC_KEY
+});
+
+
+const contactForm =
+document.getElementById("contact-form");
+
+const sendButton =
+document.getElementById("send-button");
+
+const formStatus =
+document.getElementById("form-status");
+
+
+contactForm.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+
+/* Prevent button being clicked multiple times */
+
+sendButton.disabled = true;
+
+sendButton.innerText = "Sending...";
+
+formStatus.innerText = "";
+
+formStatus.className = "";
+
+
+/* Send email */
+
+emailjs.sendForm(
+
+EMAILJS_SERVICE_ID,
+
+EMAILJS_TEMPLATE_ID,
+
+this
+
+)
+
+.then(function(){
+
+formStatus.innerText =
+"Message sent successfully! Thank you for contacting me.";
+
+formStatus.className =
+"success";
+
+sendButton.innerText =
+"Message Sent ✓";
+
+
+/* Clear form */
+
+contactForm.reset();
+
+
+/* Restore button */
+
+setTimeout(function(){
+
+sendButton.disabled = false;
+
+sendButton.innerText =
+"Send Message ↗";
+
+},3000);
+
+
+})
+
+.catch(function(error){
+
+console.error(
+"EmailJS Error:",
+error
+);
+
+formStatus.innerText =
+"Unable to send the message. Please try again or contact me by email.";
+
+formStatus.className =
+"error";
+
+sendButton.disabled = false;
+
+sendButton.innerText =
+"Try Again";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
